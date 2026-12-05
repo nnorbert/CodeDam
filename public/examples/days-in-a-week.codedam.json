@@ -1,0 +1,94 @@
+{
+  "format": "codedam-project",
+  "version": 1,
+  "metadata": {
+    "name": "Days in a week",
+    "updatedAt": "2026-12-05T12:00:00.000Z"
+  },
+  "preferences": {
+    "codeLanguage": "javascript"
+  },
+  "runners": {
+    "canvas": {
+      "id": "canvas",
+      "kind": "main",
+      "label": "Main",
+      "statements": [
+        {
+          "id": "const-days",
+          "type": "createConst",
+          "config": { "name": "daysInWeek" },
+          "slots": {
+            "valueSlot": {
+              "id": "prim-seven",
+              "type": "usePrimitiveValue",
+              "config": { "activeTab": "number", "numberValue": "7" }
+            }
+          }
+        },
+        {
+          "id": "out-fact",
+          "type": "userOutput",
+          "slots": {
+            "valueSlot": {
+              "id": "week-fact",
+              "type": "textBuilder",
+              "config": { "componentCount": 3, "addSpaces": true },
+              "slots": {
+                "component0": {
+                  "id": "word-a-week-has",
+                  "type": "usePrimitiveValue",
+                  "config": { "activeTab": "text", "textValue": "A week has" }
+                },
+                "component1": {
+                  "id": "use-days-fact",
+                  "type": "useVar",
+                  "config": { "selectedVariableId": "const-days" }
+                },
+                "component2": {
+                  "id": "word-days",
+                  "type": "usePrimitiveValue",
+                  "config": { "activeTab": "text", "textValue": "days" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "var-weeks",
+          "type": "createVar",
+          "config": { "name": "weeks" },
+          "slots": {
+            "valueSlot": {
+              "id": "ask-weeks",
+              "type": "userInput",
+              "config": { "title": "How many weeks?", "valueType": "number" }
+            }
+          }
+        },
+        {
+          "id": "out-total",
+          "type": "userOutput",
+          "slots": {
+            "valueSlot": {
+              "id": "total-days",
+              "type": "multiplication",
+              "slots": {
+                "leftOperand": {
+                  "id": "use-weeks",
+                  "type": "useVar",
+                  "config": { "selectedVariableId": "var-weeks" }
+                },
+                "rightOperand": {
+                  "id": "use-days-total",
+                  "type": "useVar",
+                  "config": { "selectedVariableId": "const-days" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

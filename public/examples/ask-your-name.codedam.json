@@ -1,0 +1,55 @@
+{
+  "format": "codedam-project",
+  "version": 1,
+  "metadata": {
+    "name": "Ask your name",
+    "updatedAt": "2026-12-05T12:00:00.000Z"
+  },
+  "preferences": {
+    "codeLanguage": "javascript"
+  },
+  "runners": {
+    "canvas": {
+      "id": "canvas",
+      "kind": "main",
+      "label": "Main",
+      "statements": [
+        {
+          "id": "var-name",
+          "type": "createVar",
+          "config": { "name": "name" },
+          "slots": {
+            "valueSlot": {
+              "id": "ask-name",
+              "type": "userInput",
+              "config": { "title": "What is your name?", "valueType": "text" }
+            }
+          }
+        },
+        {
+          "id": "out-hello",
+          "type": "userOutput",
+          "slots": {
+            "valueSlot": {
+              "id": "hello-name",
+              "type": "textBuilder",
+              "config": { "componentCount": 2, "addSpaces": true },
+              "slots": {
+                "component0": {
+                  "id": "word-hello",
+                  "type": "usePrimitiveValue",
+                  "config": { "activeTab": "text", "textValue": "Hello" }
+                },
+                "component1": {
+                  "id": "use-name",
+                  "type": "useVar",
+                  "config": { "selectedVariableId": "var-name" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

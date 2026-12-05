@@ -1,0 +1,94 @@
+{
+  "format": "codedam-project",
+  "version": 1,
+  "metadata": {
+    "name": "Can you ride?",
+    "updatedAt": "2026-12-05T12:00:00.000Z"
+  },
+  "preferences": {
+    "codeLanguage": "javascript"
+  },
+  "runners": {
+    "canvas": {
+      "id": "canvas",
+      "kind": "main",
+      "label": "Main",
+      "statements": [
+        {
+          "id": "const-limit",
+          "type": "createConst",
+          "config": { "name": "limit" },
+          "slots": {
+            "valueSlot": {
+              "id": "prim-limit",
+              "type": "usePrimitiveValue",
+              "config": { "activeTab": "number", "numberValue": "8" }
+            }
+          }
+        },
+        {
+          "id": "var-age",
+          "type": "createVar",
+          "config": { "name": "age" },
+          "slots": {
+            "valueSlot": {
+              "id": "ask-age",
+              "type": "userInput",
+              "config": { "title": "How old are you?", "valueType": "number" }
+            }
+          }
+        },
+        {
+          "id": "ride-choice",
+          "type": "if-else",
+          "slots": {
+            "conditionSlot": {
+              "id": "old-enough",
+              "type": "greaterOrEqual",
+              "slots": {
+                "leftOperand": {
+                  "id": "use-age",
+                  "type": "useVar",
+                  "config": { "selectedVariableId": "var-age" }
+                },
+                "rightOperand": {
+                  "id": "use-limit",
+                  "type": "useVar",
+                  "config": { "selectedVariableId": "const-limit" }
+                }
+              }
+            }
+          },
+          "bodies": {
+            "then": [
+              {
+                "id": "out-yes",
+                "type": "userOutput",
+                "slots": {
+                  "valueSlot": {
+                    "id": "prim-yes",
+                    "type": "usePrimitiveValue",
+                    "config": { "activeTab": "text", "textValue": "You can ride!" }
+                  }
+                }
+              }
+            ],
+            "else": [
+              {
+                "id": "out-no",
+                "type": "userOutput",
+                "slots": {
+                  "valueSlot": {
+                    "id": "prim-no",
+                    "type": "usePrimitiveValue",
+                    "config": { "activeTab": "text", "textValue": "Not yet" }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

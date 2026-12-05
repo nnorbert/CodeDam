@@ -1,0 +1,77 @@
+{
+  "format": "codedam-project",
+  "version": 1,
+  "metadata": {
+    "name": "Make a sentence",
+    "updatedAt": "2026-12-05T12:00:00.000Z"
+  },
+  "preferences": {
+    "codeLanguage": "javascript"
+  },
+  "runners": {
+    "canvas": {
+      "id": "canvas",
+      "kind": "main",
+      "label": "Main",
+      "statements": [
+        {
+          "id": "var-sentence",
+          "type": "createVar",
+          "config": { "name": "sentence" },
+          "slots": {
+            "valueSlot": {
+              "id": "sentence-builder",
+              "type": "textBuilder",
+              "config": { "componentCount": 3, "addSpaces": true },
+              "slots": {
+                "component0": {
+                  "id": "word-i",
+                  "type": "usePrimitiveValue",
+                  "config": { "activeTab": "text", "textValue": "I" }
+                },
+                "component1": {
+                  "id": "word-can",
+                  "type": "usePrimitiveValue",
+                  "config": { "activeTab": "text", "textValue": "can" }
+                },
+                "component2": {
+                  "id": "word-code",
+                  "type": "usePrimitiveValue",
+                  "config": { "activeTab": "text", "textValue": "code" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "out-sentence",
+          "type": "userOutput",
+          "slots": {
+            "valueSlot": {
+              "id": "use-sentence",
+              "type": "useVar",
+              "config": { "selectedVariableId": "var-sentence" }
+            }
+          }
+        },
+        {
+          "id": "out-length",
+          "type": "userOutput",
+          "slots": {
+            "valueSlot": {
+              "id": "sentence-length",
+              "type": "textLength",
+              "slots": {
+                "textInput": {
+                  "id": "use-sentence-length",
+                  "type": "useVar",
+                  "config": { "selectedVariableId": "var-sentence" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

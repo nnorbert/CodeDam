@@ -1,0 +1,66 @@
+{
+  "format": "codedam-project",
+  "version": 1,
+  "metadata": {
+    "name": "Add two numbers",
+    "updatedAt": "2026-12-05T12:00:00.000Z"
+  },
+  "preferences": {
+    "codeLanguage": "javascript"
+  },
+  "runners": {
+    "canvas": {
+      "id": "canvas",
+      "kind": "main",
+      "label": "Main",
+      "statements": [
+        {
+          "id": "var-apples",
+          "type": "createVar",
+          "config": { "name": "apples" },
+          "slots": {
+            "valueSlot": {
+              "id": "prim-apples",
+              "type": "usePrimitiveValue",
+              "config": { "activeTab": "number", "numberValue": "3" }
+            }
+          }
+        },
+        {
+          "id": "var-oranges",
+          "type": "createVar",
+          "config": { "name": "oranges" },
+          "slots": {
+            "valueSlot": {
+              "id": "prim-oranges",
+              "type": "usePrimitiveValue",
+              "config": { "activeTab": "number", "numberValue": "4" }
+            }
+          }
+        },
+        {
+          "id": "out-total",
+          "type": "userOutput",
+          "slots": {
+            "valueSlot": {
+              "id": "sum",
+              "type": "addition",
+              "slots": {
+                "leftOperand": {
+                  "id": "use-apples",
+                  "type": "useVar",
+                  "config": { "selectedVariableId": "var-apples" }
+                },
+                "rightOperand": {
+                  "id": "use-oranges",
+                  "type": "useVar",
+                  "config": { "selectedVariableId": "var-oranges" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

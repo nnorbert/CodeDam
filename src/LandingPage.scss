@@ -170,6 +170,46 @@
   }
 }
 
+.landing-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--main-color);
+  box-shadow: var(--box-shadow);
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.landing-tutorials__cta {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+.landing-tutorials__link {
+  @include landing-theme-green-band(-90deg);
+  display: inline-block;
+  padding: 16px 32px;
+  border-radius: 30px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--white-color);
+  text-decoration: none;
+  box-shadow: var(--box-shadow);
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: var(--green-dark);
+  }
+}
+
 .landing-hero-cta {
   position: absolute;
   inset-inline: 0;
@@ -330,6 +370,12 @@
     }
   }
 
+  /* Interior pages: same nav shell, sky-blue band instead of the hero illustration. */
+  &--page-header {
+    background: linear-gradient(100deg, #3a86b8 0%, #539ed1 46%, #6eb4e0 100%);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
   &--intro {
     padding-block: clamp(32px, 4vh, 56px);
     background-color: var(--white-color);
@@ -344,6 +390,12 @@
       text-align: justify;
       color: var(--brown-color);
     }
+  }
+
+  &--tutorials {
+    @include landing-band-split;
+    background-color: var(--text-blue-light);
+    color: var(--main-color);
   }
 
   &--devices {
