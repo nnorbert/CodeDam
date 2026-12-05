@@ -1,6 +1,5 @@
-import { EnvelopeIcon } from "@heroicons/react/24/outline";
 import { Header } from "./components/Header";
-import codedamLogo from "./assets/theme/CodeDam/images/codedam.webp";
+import { LandingFooter } from "./components/LandingFooter";
 import beavyMainImage from "./assets/theme/CodeDam/images/landing_page/beavy_main.webp";
 import beavyLogoImage from "./assets/theme/CodeDam/images/landing_page/Beavy.webp";
 import bubbleImage from "./assets/theme/CodeDam/images/landing_page/bubble.webp";
@@ -67,6 +66,42 @@ export default function LandingPage() {
               CodeDam is a free visual coding playground for kids. Learn loops, variables, and logic
               by snapping blocks together — then see real JavaScript or Python code appear as you build.
             </p>
+          </div>
+        </section>
+
+        <section className="landing-section landing-section--tutorials" aria-label="Tutorials">
+          <div className="landing-container landing-section__content">
+            <div className="landing-split">
+              <div className="landing-split__text">
+                <div className="landing-split__text-inner">
+                  <strong className="landing-split__title">
+                    Start with a short tutorial
+                  </strong>
+                  <p className="landing-split__copy">
+                    Watch the first lesson, then try the same steps in the playground.
+                  </p>
+                  <p className="landing-split__copy">
+                    The tutorials page has more videos and example projects you can download, load, and run.
+                  </p>
+                  <p className="landing-tutorials__cta">
+                    <a className="landing-tutorials__link" href="/tutorials">
+                      All tutorials
+                    </a>
+                  </p>
+                </div>
+              </div>
+              <div className="landing-split__media">
+                <div className="landing-video">
+                  <iframe
+                    src="https://www.youtube.com/embed/WNDvNB4p5nw?si=T8ynsiWD3mXBBGev"
+                    title="CodeDam tutorial"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -221,36 +256,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="landing-section landing-section--footer" aria-label="Footer">
-          <div className="landing-container landing-section__content">
-            <div className="landing-split landing-footer">
-              <div className="landing-split__media landing-footer__brand">
-                <img
-                  src={codedamLogo}
-                  alt="CodeDam"
-                  className="landing-footer__logo"
-                />
-              </div>
-              <div className="landing-split__text landing-footer__contact">
-                <div className="landing-split__text-inner">
-                  <strong className="landing-split__title">Contact</strong>
-                  <p className="landing-split__copy">
-                    <a className="landing-footer__email" href="mailto:contact@codedam.eu">
-                      <EnvelopeIcon className="landing-footer__email-icon" aria-hidden="true" />
-                      contact@codedam.eu
-                    </a>
-                  </p>
-                  {/* <p className="landing-split__copy">You also can contact us via our social media accounts.</p> */}
-                  {/* <p className="landing-split__copy">
-                    <a href="https://www.facebook.com/codedam" target="_blank" rel="noreferrer">Facebook</a><br />
-                    <a href="https://www.twitter.com/codedam" target="_blank" rel="noreferrer">Twitter</a><br />
-                    <a href="https://www.instagram.com/codedam" target="_blank" rel="noreferrer">Instagram</a><br />
-                  </p> */}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <LandingFooter />
       </main>
     </div>
   );

@@ -1,0 +1,324 @@
+.tutorials-videos {
+  flex: 1;
+  padding-block: clamp(36px, 5vh, 64px);
+  background-color: #f4f8fb;
+  color: var(--main-color);
+
+  &__intro {
+    max-width: 720px;
+    margin-bottom: clamp(24px, 4vh, 40px);
+  }
+
+  &__eyebrow {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-blue-dark);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+  }
+
+  &__lead {
+    margin: 12px 0 0;
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.5;
+    color: var(--brown-color);
+  }
+
+  &__cta {
+    margin: clamp(28px, 4vh, 40px) 0 0;
+    text-align: center;
+  }
+
+  &__cta-link {
+    background: linear-gradient(
+      -90deg,
+      rgba(70, 175, 126, 1) 0%,
+      rgba(87, 199, 133, 1) 50%,
+      rgba(161, 232, 167, 1) 100%
+    );
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 30px;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--white-color);
+    text-decoration: none;
+    box-shadow: var(--box-shadow);
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: var(--green-dark);
+    }
+  }
+}
+
+.tutorials-player {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(240px, 0.75fr);
+  gap: clamp(16px, 2.5vw, 28px);
+  align-items: start;
+
+  &__stage {
+    min-width: 0;
+    padding: clamp(12px, 1.5vw, 16px);
+    background-color: var(--white-color);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(104, 79, 55, 0.08);
+  }
+
+  &__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--main-color);
+
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  }
+
+  &__meta {
+    padding: 16px 8px 4px;
+
+    h2 {
+      margin: 4px 0 8px;
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--brown-color);
+    }
+  }
+
+  &__index {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-blue-dark);
+  }
+
+  &__youtube {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-blue-dark);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tutorials-examples {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(240px, 0.75fr);
+  gap: clamp(16px, 2.5vw, 28px);
+  align-items: start;
+  margin-top: clamp(28px, 4vh, 40px);
+
+  &__catalog,
+  &__guide {
+    min-width: 0;
+    padding: clamp(12px, 1.5vw, 16px);
+    background-color: var(--white-color);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(104, 79, 55, 0.08);
+  }
+
+  h2 {
+    margin: 4px 8px 12px;
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  &__guide p {
+    margin: 0 8px 16px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--brown-color);
+  }
+
+  &__list,
+  &__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__list li + li,
+  &__steps li + li {
+    margin-top: 4px;
+  }
+
+  &__item,
+  &__steps li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    color: var(--main-color);
+    box-sizing: border-box;
+  }
+
+  &__item {
+    flex-wrap: wrap;
+    text-decoration: none;
+
+    &:hover {
+      background-color: rgba(163, 200, 229, 0.35);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--text-blue-dark);
+      outline-offset: 2px;
+    }
+  }
+
+  &__number {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: var(--text-blue-light);
+    color: var(--main-color);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  &__copy {
+    flex: 1 1 180px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  &__description,
+  &__steps li span:last-child {
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--brown-color);
+  }
+
+  &__action {
+    flex: 0 0 auto;
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-blue-dark);
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tutorials-playlist {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  background-color: var(--white-color);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(104, 79, 55, 0.08);
+
+  li + li {
+    margin-top: 4px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--main-color);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+    box-sizing: border-box;
+
+    &:hover {
+      background-color: rgba(163, 200, 229, 0.35);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--text-blue-dark);
+      outline-offset: 2px;
+    }
+
+    &.is-active {
+      background-color: rgba(128, 214, 137, 0.28);
+
+      .tutorials-playlist__number {
+        background-color: var(--green-dark);
+        color: var(--white-color);
+      }
+
+      .tutorials-playlist__title {
+        font-weight: 800;
+      }
+    }
+  }
+
+  &__number {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: var(--text-blue-light);
+    color: var(--main-color);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+}

@@ -7,6 +7,7 @@ import { LoadProjectModal } from './components/LoadProjectModal';
 import { PageViewTracker } from './analytics/PageViewTracker';
 import { AnalyticsConsentBanner } from './components/AnalyticsConsentBanner';
 import LandingPage from './LandingPage';
+import TutorialsPage from './pages/tutorials/Page';
 
 function App() {
   return (
@@ -15,6 +16,8 @@ function App() {
 
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/tutorials" element={<TutorialsPage />} />
+        <Route path="/tutorials/:lessonSlug" element={<TutorialsPage />} />
         <Route path="/playground" element={<Playground />} />
       </Routes>
 

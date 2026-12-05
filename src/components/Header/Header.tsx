@@ -3,7 +3,7 @@ import codedamLogo from "../../assets/theme/CodeDam/images/codedam.webp";
 import beavyLogo from "../../assets/theme/CodeDam/images/Beavy_logo.webp";
 import Beavy from "../../assets/theme/CodeDam/images/Beavy.webp";
 
-export type MenuItemId = "home" | "playground";
+export type MenuItemId = "home" | "tutorials" | "playground";
 
 interface MenuItem {
   id: MenuItemId;
@@ -13,6 +13,7 @@ interface MenuItem {
 
 const menuItems: MenuItem[] = [
   { id: "home", label: "Home", href: "/" },
+  { id: "tutorials", label: "Tutorials", href: "/tutorials" },
   { id: "playground", label: "Start Building", href: "/playground" },
 ];
 

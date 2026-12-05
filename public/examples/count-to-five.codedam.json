@@ -1,0 +1,92 @@
+{
+  "format": "codedam-project",
+  "version": 1,
+  "metadata": {
+    "name": "Count to five",
+    "updatedAt": "2026-12-05T12:00:00.000Z"
+  },
+  "preferences": {
+    "codeLanguage": "javascript"
+  },
+  "runners": {
+    "canvas": {
+      "id": "canvas",
+      "kind": "main",
+      "label": "Main",
+      "statements": [
+        {
+          "id": "var-count",
+          "type": "createVar",
+          "config": { "name": "count" },
+          "slots": {
+            "valueSlot": {
+              "id": "prim-start",
+              "type": "usePrimitiveValue",
+              "config": { "activeTab": "number", "numberValue": "1" }
+            }
+          }
+        },
+        {
+          "id": "count-loop",
+          "type": "while-loop",
+          "slots": {
+            "conditionSlot": {
+              "id": "still-counting",
+              "type": "lessOrEqual",
+              "slots": {
+                "leftOperand": {
+                  "id": "use-count-check",
+                  "type": "useVar",
+                  "config": { "selectedVariableId": "var-count" }
+                },
+                "rightOperand": {
+                  "id": "prim-five",
+                  "type": "usePrimitiveValue",
+                  "config": { "activeTab": "number", "numberValue": "5" }
+                }
+              }
+            }
+          },
+          "bodies": {
+            "body": [
+              {
+                "id": "out-count",
+                "type": "userOutput",
+                "slots": {
+                  "valueSlot": {
+                    "id": "use-count-out",
+                    "type": "useVar",
+                    "config": { "selectedVariableId": "var-count" }
+                  }
+                }
+              },
+              {
+                "id": "set-count",
+                "type": "setVar",
+                "config": { "selectedVariableId": "var-count" },
+                "slots": {
+                  "valueSlot": {
+                    "id": "count-plus-one",
+                    "type": "addition",
+                    "slots": {
+                      "leftOperand": {
+                        "id": "use-count-add",
+                        "type": "useVar",
+                        "config": { "selectedVariableId": "var-count" }
+                      },
+                      "rightOperand": {
+                        "id": "prim-one",
+                        "type": "usePrimitiveValue",
+                        "config": { "activeTab": "number", "numberValue": "1" }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
